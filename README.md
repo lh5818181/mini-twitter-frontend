@@ -14,6 +14,7 @@
 - ✅ **Header Dinâmico** - Interface responsiva conforme autenticação
 - ✅ **Responsivo** - Otimizado para mobile, tablet e desktop
 - ✅ **Tratamento de Erros** - Feedback visual de erros e estados vazios
+- ✅ **Testes Unitários** - 27 testes passando com Vitest
 
 ## 📋 Requisitos
 
@@ -78,6 +79,53 @@ npm run build
 npm run preview
 ```
 
+## 🧪 Testes
+
+### Rodar testes
+
+```bash
+npm run test
+```
+
+### Modo watch (atualiza ao salvar)
+
+```bash
+npm run test:watch
+```
+
+### Interface visual dos testes
+
+```bash
+npm run test:ui
+```
+
+### Cobertura de testes
+
+```bash
+npm run test:coverage
+```
+
+## 📊 Status dos Testes
+
+✅ **27 testes passando**
+
+```
+✓ src/__tests__/basic.test.jsx (10 tests)
+✓ src/__tests__/utils.test.jsx (9 tests)
+✓ src/__tests__/services.test.jsx (5 tests)
+✓ src/__tests__/App.test.jsx (3 tests)
+
+Test Files  4 passed (4)
+     Tests  27 passed (27)
+```
+
+### Cobertura de Testes
+
+- **App Component** - Renderização e estrutura
+- **Lógica Básica** - Operações matemáticas, strings, arrays
+- **Estruturas de Dados** - Posts, Usuários, Validações
+- **Utilitários** - Formatação, transformação, manipulação de dados
+
 ## 📦 Dependências
 
 ### Principais
@@ -90,6 +138,9 @@ npm run preview
 ### DevDependencies
 
 - **@vitejs/plugin-react** - Plugin Vite para React
+- **Vitest** 4.1.0 - Framework de testes
+- **@testing-library/react** - Utilitários para testes React
+- **jsdom** - DOM virtual para testes
 - **ESLint** - Linting de código
 - **@eslint/js** - Configuração ESLint
 
@@ -115,6 +166,11 @@ mini-twitter-frontend/
 │   │   ├── post.css              # Estilos de posts
 │   │   ├── timeline.css          # Estilos da timeline
 │   │   └── loading.css           # Estilos de loading
+│   ├── __tests__/                # Testes unitários
+│   │   ├── App.test.jsx          # Testes do App (3 testes)
+│   │   ├── basic.test.jsx        # Testes básicos (10 testes)
+│   │   ├── services.test.jsx     # Testes de serviços (5 testes)
+│   │   └── utils.test.jsx        # Testes de utilitários (9 testes)
 │   ├── App.jsx                   # Componente principal com rotas
 │   └── main.jsx                  # Entry point da aplicação
 ├── public/
@@ -130,6 +186,7 @@ mini-twitter-frontend/
 │   └── favicon.svg               # Favicon
 ├── index.html                    # HTML principal
 ├── package.json                  # Dependências e scripts
+├── vitest.config.js              # Configuração Vitest
 ├── vite.config.js                # Configuração Vite
 ├── eslint.config.js              # Configuração ESLint
 ├── .env.example                  # Exemplo de variáveis
@@ -251,6 +308,29 @@ Olá, este é um texto em negrito!
 | `Enter` | Enviar formulário |
 | `Escape` | Fechar modal/popup |
 
+## 🔄 Fluxo de Commits
+
+O projeto foi desenvolvido com 18 commits bem organizados:
+
+1. ✅ `chore: setup inicial do projeto com Vite e dependências`
+2. ✅ `feat: implementar AuthContext para gerenciamento de autenticação`
+3. ✅ `feat: configurar serviço de API com Axios e interceptores`
+4. ✅ `feat: implementar PrivateRoute e PublicRoute para proteção de rotas`
+5. ✅ `feat: criar App.jsx com sistema de rotas`
+6. ✅ `feat: criar main.jsx como entry point da aplicação`
+7. ✅ `feat: criar página de Login com validações`
+8. ✅ `feat: criar página de Registro com validações`
+9. ✅ `feat: criar componente PostCard com funcionalidades completas`
+10. ✅ `feat: criar TimelinePage com estrutura base e header dinâmico`
+11. ✅ `feat: adicionar estilos globais e animações de loading`
+12. ✅ `chore: adicionar package-lock.json`
+13. ✅ `assets: adicionar ícones e imagens do projeto`
+14. ✅ `docs: adicionar README completo com instruções e documentação`
+15. ✅ `test: adicionar testes unitários com Vitest e React Testing Library`
+16. ✅ `fix: configurando os testes`
+17. ✅ `fix: corrigindo testes unitarios`
+18. ✅ `Merge branch updates`
+
 ## 🐛 Troubleshooting
 
 ### Erro: "Cannot find module"
@@ -271,20 +351,16 @@ Verifique suas credenciais no backend
 
 Verifique a variável `VITE_API_URL` no arquivo `.env`
 
-## 🧪 Testes
-
-Os testes serão implementados com Vitest + React Testing Library.
-
-### Rodar testes
+### Erro: "Testes falhando"
 
 ```bash
 npm run test
 ```
 
-### Cobertura de testes
+Se os testes falharem, verifique se todas as dependências foram instaladas:
 
 ```bash
-npm run test:coverage
+npm install -D vitest @testing-library/react jsdom
 ```
 
 ## 📚 Documentação Adicional
@@ -293,6 +369,7 @@ npm run test:coverage
 - [React Documentation](https://react.dev)
 - [React Router Documentation](https://reactrouter.com)
 - [Axios Documentation](https://axios-http.com)
+- [Vitest Documentation](https://vitest.dev)
 
 ## 🤝 Contribuindo
 
@@ -311,16 +388,23 @@ Este projeto é parte do processo de seleção B2Bit e está sob licença MIT.
 **Luis Henrique Vieira de Oliveira**
 
 - GitHub: [@lh5818181](https://github.com/lh5818181)
-- Email: luishenrique@example.com
+- Repositório: [mini-twitter-frontend](https://github.com/lh5818181/mini-twitter-frontend)
 
 ## 🙏 Agradecimentos
 
 - B2Bit pela oportunidade
 - Comunidade React
 - Comunidade Open Source
+- Vitest e React Testing Library
 
 ---
 
 **Última atualização**: Março 22, 2026
 
-**Status**: Finalizado ✨
+**Status**: ✅ Finalizado e Testado
+
+**Commits**: 18 commits bem organizados
+
+**Testes**: 27 testes passando
+
+**Pronto para produção** 🚀
